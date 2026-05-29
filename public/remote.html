@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>远程控制端 - WebRTC 接收端</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>远程控制端</h1>
+      <p class="subtitle">WebRTC 视频接收 + 控制指令发送</p>
+    </header>
+
+    <div class="status-bar">
+      <div class="status-item">
+        <span class="label">信令服务器:</span>
+        <span id="signalStatus" class="status-value disconnected">未连接</span>
+      </div>
+      <div class="status-item">
+        <span class="label">控制台:</span>
+        <span id="peerStatus" class="status-value disconnected">未连接</span>
+      </div>
+      <div class="status-item">
+        <span class="label">WebRTC:</span>
+        <span id="webrtcStatus" class="status-value disconnected">未连接</span>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="video-section">
+        <h2>远程视频流</h2>
+        <div class="video-container remote">
+          <video id="remoteVideo" autoplay playsinline></video>
+          <div id="videoPlaceholder" class="video-placeholder">
+            <p>等待视频流连接...</p>
+          </div>
+          <div id="statsOverlay" class="stats-overlay">
+            <div class="stats-item">
+              <span class="stats-label">FPS:</span>
+              <span id="statsFps" class="stats-value">--</span>
+            </div>
+            <div class="stats-item">
+              <span class="stats-label">丢包:</span>
+              <span id="statsLoss" class="stats-value">--</span>
+            </div>
+            <div class="stats-item">
+              <span class="stats-label">RTT:</span>
+              <span id="statsRtt" class="stats-value">--</span>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="connectBtn" class="btn primary">连接控制台</button>
+        </div>
+      </div>
+
+      <div class="control-section">
+        <h2>控制指令发送</h2>
+        <div class="coord-input">
+          <div class="input-group">
+            <label for="coordX">X 坐标:</label>
+            <input type="number" id="coordX" value="100" min="0" max="640">
+          </div>
+          <div class="input-group">
+            <label for="coordY">Y 坐标:</label>
+            <input type="number" id="coordY" value="200" min="0" max="480">
+          </div>
+        </div>
+        <div class="control-buttons">
+          <button id="sendCoordBtn" class="btn success" disabled>发送坐标</button>
+          <button id="randomBtn" class="btn secondary" disabled>随机坐标</button>
+        </div>
+        <div class="touch-pad">
+          <h3>触控板 (点击发送坐标)</h3>
+          <canvas id="touchPad" width="400" height="300"></canvas>
+        </div>
+        <div class="log-container">
+          <h3>发送历史</h3>
+          <div id="logArea" class="log-area"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/remote.js"></script>
+</body>
+</html>

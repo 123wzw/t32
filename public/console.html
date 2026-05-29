@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>设备控制台 - WebRTC 推流端</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>设备控制台</h1>
+      <p class="subtitle">摄像头捕获 + WebRTC 推流 + Canvas 绘制</p>
+    </header>
+
+    <div class="status-bar">
+      <div class="status-item">
+        <span class="label">信令服务器:</span>
+        <span id="signalStatus" class="status-value disconnected">未连接</span>
+      </div>
+      <div class="status-item">
+        <span class="label">远程端:</span>
+        <span id="peerStatus" class="status-value disconnected">未连接</span>
+      </div>
+      <div class="status-item">
+        <span class="label">WebRTC:</span>
+        <span id="webrtcStatus" class="status-value disconnected">未连接</span>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="video-section">
+        <h2>本地摄像头</h2>
+        <div class="video-container">
+          <video id="localVideo" autoplay playsinline muted></video>
+          <canvas id="overlayCanvas"></canvas>
+        </div>
+        <div class="controls">
+          <button id="startCameraBtn" class="btn primary">启动摄像头</button>
+          <button id="startStreamBtn" class="btn success" disabled>开始推流</button>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h2>控制指令接收</h2>
+        <div class="coord-display">
+          <div class="coord-item">
+            <span class="coord-label">X 坐标:</span>
+            <span id="coordX" class="coord-value">0</span>
+          </div>
+          <div class="coord-item">
+            <span class="coord-label">Y 坐标:</span>
+            <span id="coordY" class="coord-value">0</span>
+          </div>
+        </div>
+        <div class="log-container">
+          <h3>日志</h3>
+          <div id="logArea" class="log-area"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/console.js"></script>
+</body>
+</html>
